@@ -7,10 +7,6 @@ plugins {
 group = 'com.articulolibre'
 version = '0.0.1-SNAPSHOT'
 
-if (projectDir.absolutePath.contains('OneDrive')) {
-	layout.buildDirectory.set(file("${System.getProperty('java.io.tmpdir')}/articulolibre-build"))
-}
-
 java {
 	sourceCompatibility = JavaVersion.VERSION_21
 	targetCompatibility = JavaVersion.VERSION_21
