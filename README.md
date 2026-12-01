@@ -24,6 +24,11 @@ Aplicación web sencilla inspirada en Mercado Libre construida con **Java 21**, 
    ```bash
    ./gradlew bootRun
    ```
+
+> **Modo rápido sin PostgreSQL (opcional):** si aún no instalaste PostgreSQL y quieres probar la interfaz primero, ejecuta:
+> ```bash
+> ./gradlew bootRun --args="--spring.profiles.active=local"
+> ```
 4. Abre en tu navegador:
    - Frontend: `http://localhost:8080`
    - Swagger UI: `http://localhost:8080/swagger-ui.html`
