@@ -44,3 +44,26 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+if (System.getProperty('os.name').toLowerCase().contains('win')) {
+	def clearReadOnlyOnBuildDir = {
+		def buildDir = layout.buildDirectory.get().asFile
+		if (buildDir.exists()) {
+			java.nio.file.Files.walk(buildDir.toPath()).withCloseable { stream ->
+				stream.forEach { path ->
+					try {
+						def view = java.nio.file.Files.getFileAttributeView(
+							path,
+							java.nio.file.attribute.DosFileAttributeView
+						)
+						if (view != null && view.readAttributes().isReadOnly()) {
+							view.setReadOnly(false)
+						}
+					} catch (Exception ignored) {
+					}
+				}
+			}
+		}
+	}
+	clearReadOnlyOnBuildDir()
+}
